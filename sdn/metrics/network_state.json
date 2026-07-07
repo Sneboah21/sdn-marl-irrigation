@@ -1,0 +1,19 @@
+{
+  "timestamp": 1782993172.4338217,
+  "latency_ms": 12.9,
+  "packet_loss": 0.04,
+  "queue_occupancy": 1.0,
+  "congestion_level": 4,
+  "throughput_utilization": 1.0,
+  "background_load": 1.0,
+  "critical_flow_delay_ms": 10.965,
+  "routine_flow_delay_ms": 14.835,
+  "critical_packets": 0,
+  "routine_packets": 0,
+  "background_packets": 820,
+  "flow_count": 6,
+  "packet_in_count": 820,
+  "port_tx_packets": 310,
+  "port_rx_packets": 146,
+  "connected_switches": 6
+}

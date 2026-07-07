@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+.git
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+
+# Metrics generated during execution
+metrics/network_state.json
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Mininet temporary files
+tmp/
+*.out
+
+# Environment variables
+.env
+
+# Prometheus database (if stored locally)
+prometheus/data/
+
+# Grafana database
+grafana/data/
+
+# Linux swap
+*.swp
