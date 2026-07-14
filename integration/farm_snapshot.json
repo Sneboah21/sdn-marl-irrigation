@@ -1,0 +1,59 @@
+{
+    "metadata": {
+        "step": 73,
+        "timestamp": 1784057091.8294487,
+        "farm_profile": "clay_moderate"
+    },
+    "weather": {
+        "temperature_c": 31.97952545449225,
+        "humidity": 0.33720931718429814,
+        "wind_mps": 2.7992873669020732,
+        "rainfall_mm": 0.0,
+        "solar_radiation": 0.5678589177386627
+    },
+    "network": {
+        "latency_ms": 346.8,
+        "packet_loss": 0.04,
+        "queue_occupancy": 1.0,
+        "throughput_utilization": 1.0,
+        "congestion_level": 4
+    },
+    "zones": {
+        "1": {
+            "zone_id": 1,
+            "soil_moisture": 0.0,
+            "soil_temperature_c": 31.50645099447409,
+            "humidity_local": 0.3662691777443625,
+            "crop_health": 0.0,
+            "crop_stage_idx": 0,
+            "timestamp": 1784057091.8294487
+        },
+        "2": {
+            "zone_id": 2,
+            "soil_moisture": 0.0,
+            "soil_temperature_c": 30.985954265716988,
+            "humidity_local": 0.3345364040310827,
+            "crop_health": 0.0,
+            "crop_stage_idx": 0,
+            "timestamp": 1784057091.8294487
+        },
+        "3": {
+            "zone_id": 3,
+            "soil_moisture": 0.0,
+            "soil_temperature_c": 31.57620676964906,
+            "humidity_local": 0.35424354485744575,
+            "crop_health": 0.0,
+            "crop_stage_idx": 0,
+            "timestamp": 1784057091.8294487
+        },
+        "4": {
+            "zone_id": 4,
+            "soil_moisture": 0.0,
+            "soil_temperature_c": 31.266322344609385,
+            "humidity_local": 0.34328876612420317,
+            "crop_health": 0.0,
+            "crop_stage_idx": 0,
+            "timestamp": 1784057091.8294487
+        }
+    }
+}

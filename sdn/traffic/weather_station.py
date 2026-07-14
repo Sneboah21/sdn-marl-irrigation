@@ -4,8 +4,8 @@ import socket
 import time
 import random
 import logging
-from traffic.common import send_msg, recv_msg
-from traffic.traffic_config import (
+from sdn.traffic.common import send_msg, recv_msg
+from sdn.traffic.traffic_config import (
     GW_IP, WEATHER_PORT, WEATHER_INTERVAL, WEATHER_STARTUP_DELAY,
     FIELD_TRAFFIC_TYPE, FIELD_TIMESTAMP, TRAFFIC_BACKGROUND,
 )

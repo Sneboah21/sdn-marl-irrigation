@@ -13,8 +13,8 @@ import time
 import random
 import sys
 import logging
-from traffic.common import send_msg, recv_msg
-from traffic.traffic_config import (
+from sdn.traffic.common import send_msg, recv_msg
+from sdn.traffic.traffic_config import (
     SENSOR_PORT, WEATHER_PORT, BACKGROUND_PORT, MON_IP, MONITOR_PORT,
     VALVE_PORT, COMMANDS, GATEWAY_STARTUP_DELAY, VALVE_COMMAND_INTERVAL,
     FIELD_TRAFFIC_TYPE, TRAFFIC_CRITICAL, valve_ip,

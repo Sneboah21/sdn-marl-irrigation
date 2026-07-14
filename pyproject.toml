@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdn-marl-irrigation"
+version = "0.1.0"
+description = "SDN-based precision agriculture simulation and controller"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "gymnasium",
+    "torch",
+    "stable-baselines3",
+    "matplotlib",
+    "pandas",
+    "pettingzoo",
+    "ryu",
+    "prometheus-client",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["sdn*", "env*"]
+namespaces = true

@@ -1,9 +1,10 @@
 from prometheus_client import start_http_server, Gauge, Counter
 import json
 import time
-from pathlib import Path
 
-METRICS_FILE = Path.home() / "smart-agri-sdn" / "metrics" / "network_state.json"
+from metrics.state import get_network_state_path
+
+METRICS_FILE = get_network_state_path()
 
 latency_ms = Gauge("sdn_latency_ms", "Estimated SDN latency in ms")
 packet_loss_ratio = Gauge("sdn_packet_loss_ratio", "Estimated packet loss ratio")
@@ -18,10 +19,22 @@ packet_in_count = Gauge("sdn_packet_in_count", "Packet-in events seen by control
 port_tx_packets = Gauge("sdn_port_tx_packets", "Switch TX packets")
 port_rx_packets = Gauge("sdn_port_rx_packets", "Switch RX packets")
 connected_switches = Gauge("sdn_connected_switches", "Connected OVS switches")
+critical_packets = Gauge("sdn_critical_packets", "Current critical traffic packet count")
+routine_packets = Gauge("sdn_routine_packets", "Current routine traffic packet count")
+background_packets = Gauge("sdn_background_packets", "Current background traffic packet count")
 
-critical_packets_total = Counter("sdn_critical_packets_total", "Critical traffic packets total")
-routine_packets_total = Counter("sdn_routine_packets_total", "Routine traffic packets total")
-background_packets_total = Counter("sdn_background_packets_total", "Background traffic packets total")
+critical_packets_total = Counter(
+    "sdn_critical_packets_seen_total",
+    "Cumulative critical traffic packets observed",
+)
+routine_packets_total = Counter(
+    "sdn_routine_packets_seen_total",
+    "Cumulative routine traffic packets observed",
+)
+background_packets_total = Counter(
+    "sdn_background_packets_seen_total",
+    "Cumulative background traffic packets observed",
+)
 
 
 def load_metrics():
@@ -96,6 +109,10 @@ if __name__ == "__main__":
         critical_now = int(m.get("critical_packets", 0))
         routine_now = int(m.get("routine_packets", 0))
         background_now = int(m.get("background_packets", 0))
+
+        critical_packets.set(float(critical_now))
+        routine_packets.set(float(routine_now))
+        background_packets.set(float(background_now))
 
         if critical_now > last_critical:
             critical_packets_total.inc(critical_now - last_critical)

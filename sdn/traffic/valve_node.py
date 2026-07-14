@@ -103,8 +103,8 @@ import socket
 import sys
 import threading
 import logging
-from traffic.common import send_msg, recv_msg
-from traffic.traffic_config import VALVE_PORT
+from sdn.traffic.common import send_msg, recv_msg
+from sdn.traffic.traffic_config import VALVE_PORT
 
 logging.basicConfig(level=logging.INFO, format='[VL%(zone)s %(asctime)s] %(message)s', datefmt='%H:%M:%S')
 valve_open = False

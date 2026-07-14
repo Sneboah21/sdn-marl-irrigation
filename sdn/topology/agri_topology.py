@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-from pathlib import Path
-import sys
+import argparse
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
 from mininet.net import Mininet
 from mininet.node import RemoteController, OVSKernelSwitch
 from mininet.cli import CLI
 from mininet.log import setLogLevel, info
 from mininet.link import TCLink
 from mininet.topo import Topo
-from traffic.traffic_launcher import launch_traffic
+
+from integration.integration_config import (
+    DEFAULT_RUNTIME_CONFIG_PATH,
+    DEFAULT_ZONE_COUNT,
+    resolve_zone_count,
+)
+from sdn.traffic.traffic_launcher import launch_traffic
 
 # ── Link parameters ───────────────────────────────────────────────────────────
 CORE_BW      = 50
@@ -28,7 +31,7 @@ ZONE_DELAY    = "5ms"
 # ── Defaults ──────────────────────────────────────────────────────────────────
 DEFAULT_CONTROLLER_IP   = "127.0.0.1"
 DEFAULT_CONTROLLER_PORT = 6653
-DEFAULT_ZONES           = 4
+DEFAULT_ZONES           = DEFAULT_ZONE_COUNT
 
 # ── IP allocation (all in 10.0.0.0/24 — no inter-subnet routing needed) ──────
 # Shared infrastructure
@@ -134,9 +137,14 @@ def ip_reference_table(zones):
 
 # ── Runner ────────────────────────────────────────────────────────────────────
 
-def run(zones=DEFAULT_ZONES,
+def run(zones=None,
         controller_ip=DEFAULT_CONTROLLER_IP,
         controller_port=DEFAULT_CONTROLLER_PORT):
+    zones = resolve_zone_count(
+        zones,
+        prefer_persisted=False,
+        persist_resolved=True,
+    )
 
     topo = AgriTopo(zones=zones)
 
@@ -162,6 +170,7 @@ def run(zones=DEFAULT_ZONES,
 
     info("\n*** Smart Agriculture SDN topology started\n")
     info(f"*** Zones configured: {zones}\n")
+    info(f"*** Shared runtime config: {DEFAULT_RUNTIME_CONFIG_PATH}\n")
 
     info("\n*** Host mapping (Mininet name -> semantic role -> IP)\n")
     for host in net.hosts:
@@ -197,16 +206,18 @@ def run(zones=DEFAULT_ZONES,
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    import argparse
-
     parser = argparse.ArgumentParser(
         description="Smart Precision Agriculture Mininet Topology"
     )
     parser.add_argument(
         "--zones",
         type=int,
-        default=DEFAULT_ZONES,
-        help="Number of farm zones (default: 4, scales to any N)",
+        default=None,
+        help=(
+            "Number of farm zones. If omitted, the topology uses the shared "
+            f"default ({DEFAULT_ZONES}) and persists it to the integration "
+            "runtime config for other components."
+        ),
     )
     parser.add_argument(
         "--controller-ip",

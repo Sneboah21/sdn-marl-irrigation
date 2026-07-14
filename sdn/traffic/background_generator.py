@@ -5,8 +5,8 @@ import time
 import os
 import sys
 import logging
-from traffic.common import send_msg, recv_msg
-from traffic.traffic_config import (
+from sdn.traffic.common import send_msg, recv_msg
+from sdn.traffic.traffic_config import (
     GW_IP, BACKGROUND_PORT, BACKGROUND_INTERVAL, BACKGROUND_BULK_KB,
     FIELD_TRAFFIC_TYPE, FIELD_TIMESTAMP, TRAFFIC_BACKGROUND,
 )

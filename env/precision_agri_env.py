@@ -5,8 +5,9 @@ from typing import Dict, List, Tuple, Optional, Any
 import math
 import random
 import json
-from pathlib import Path
 import numpy as np
+
+from sdn.metrics.state import get_network_state_path
 
 
 # =========================================================
@@ -418,7 +419,7 @@ class PrecisionAgricultureMARLEnv:
 
         self.network_state: Dict[str, float] = {}
         self.weather_state: Dict[str, float] = {}
-        self.sdn_metrics_path = Path.home() / "smart-agri-sdn" / "metrics" / "network_state.json"
+        self.sdn_metrics_path = get_network_state_path()
 
         self.global_metrics = {
             "total_water_mm": 0.0,
@@ -1085,6 +1086,75 @@ class PrecisionAgricultureMARLEnv:
     @property
     def num_sensor_agents(self) -> int:
         return self.num_zones
+    # =========================================================
+    # Integration Export Helpers
+    # =========================================================
+
+    def export_zone_state(self, zone_index: int, timestamp: float):
+        """
+        Export one zone into the Integration Layer format.
+
+        This method intentionally returns only data that
+        the SDN layer is allowed to observe.
+        """
+
+        from integration.contracts import (
+            ZoneState,
+            env_to_network_zone,
+        )
+
+        zone = self.zones[zone_index]
+
+        return ZoneState(
+            zone_id=env_to_network_zone(zone_index),
+
+            soil_moisture=zone.soil_moisture,
+            soil_temperature_c=zone.soil_temperature_c,
+            humidity_local=zone.humidity_local,
+
+            crop_health=zone.crop_health,
+            crop_stage_idx=zone.crop_stage_idx,
+
+            timestamp=timestamp,
+        )
+
+
+    def export_weather_state(self):
+        """
+        Export current global weather.
+        """
+
+        from integration.contracts import WeatherState
+
+        return WeatherState(
+            temperature_c=self.weather_state["temperature_c"],
+            humidity=self.weather_state["humidity"],
+            wind_mps=self.weather_state["wind_mps"],
+            rainfall_mm=self.weather_state["rainfall_mm"],
+            solar_radiation=self.weather_state["solar_radiation"],
+        )
+
+
+    def export_network_state(self):
+        """
+        Export current SDN metrics.
+        """
+
+        from integration.contracts import NetworkState
+
+        return NetworkState(
+            latency_ms=self.network_state.get("latency_ms", 0.0),
+            packet_loss=self.network_state.get("packet_loss", 0.0),
+            queue_occupancy=self.network_state.get("queue_occupancy", 0.0),
+            throughput_utilization=self.network_state.get(
+                "throughput_utilization",
+                0.0,
+            ),
+            congestion_level=self.network_state.get(
+                "congestion_level",
+                0,
+            ),
+        )
 
     def summary(self) -> Dict[str, Any]:
         return {
