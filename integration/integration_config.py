@@ -20,11 +20,11 @@ INTEGRATION_ROOT = Path(__file__).resolve().parent
 
 # Default snapshot output written by the environment-side publisher.
 DEFAULT_SNAPSHOT_PATH = INTEGRATION_ROOT / "farm_snapshot.json"
+ACTION_PATH = INTEGRATION_ROOT / "farm_action.json"
 DEFAULT_RUNTIME_CONFIG_PATH = INTEGRATION_ROOT / "runtime_config.json"
 
 DEFAULT_PUBLISH_INTERVAL_SECONDS = 1.0
 DEFAULT_ZONE_COUNT = 4
-
 
 def normalize_zone_count(zones: int) -> int:
     """

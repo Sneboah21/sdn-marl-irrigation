@@ -1,0 +1,22 @@
+{
+    "metadata": {
+        "step": 25,
+        "timestamp": 1784225538.152908,
+        "schema_version": "1.0"
+    },
+    "actions": {
+        "1": {
+            "command": "OPEN"
+        },
+        "2": {
+            "command": "SET_FLOW",
+            "flow_rate": 0.65
+        },
+        "3": {
+            "command": "CLOSE"
+        },
+        "4": {
+            "command": "OPEN"
+        }
+    }
+}
